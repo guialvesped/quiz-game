@@ -2,7 +2,9 @@ package br.com.fiap.stopifyz.service;
 
 import br.com.fiap.stopifyz.model.Player;
 import br.com.fiap.stopifyz.model.Room;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,5 +19,12 @@ public class ApiService {
         var room = new Room(player);
         rooms.add(room);
         return room;
+    }
+
+    public Room getRoomByCode(String code) {
+        return rooms.stream()
+                .filter(room -> room.getCode().equals(code))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Room not found"));
     }
 }

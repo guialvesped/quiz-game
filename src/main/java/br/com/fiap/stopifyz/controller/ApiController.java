@@ -3,9 +3,7 @@ package br.com.fiap.stopifyz.controller;
 import br.com.fiap.stopifyz.model.Room;
 import br.com.fiap.stopifyz.service.ApiService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -18,6 +16,11 @@ public class ApiController {
     @PostMapping("room")
     public Room createRoom(@RequestBody RoomRequest request) {
         return apiService.createRoom(request.playerName());
+    }
+
+    @GetMapping("/room/{code}")
+    public Room getRoom(@PathVariable String code) {
+        return apiService.getRoomByCode(code);
     }
 
 }
