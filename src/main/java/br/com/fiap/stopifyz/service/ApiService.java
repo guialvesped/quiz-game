@@ -42,11 +42,30 @@ public class ApiService {
         var room = getRoomByCode(code);
         var player = new Player(playerName);
         room.addPlayer(player);
+        sendEventToRoom(code, "player.joined", player);
         return new ApiController.RoomResponse(
                 room.getCode(),
                 room.getPlayers(),
                 player.getId()
         );
+    }
+
+    private void sendEventToRoom(String code, String eventName, Object data) {
+        var roomEmitters = emitters.get(code);
+        if (roomEmitters == null) return;
+
+        List<SseEmitter> deadEmitters = new ArrayList<>();
+        for (var emitter : roomEmitters) {
+            try {
+                emitter.send(SseEmitter.event()
+                        .name(eventName)
+                        .data(data));
+            } catch (Exception e) {
+                deadEmitters.add(emitter);
+            }
+        }
+        roomEmitters.removeAll(deadEmitters);
+
     }
 
     public SseEmitter streamRoom(String code) {
