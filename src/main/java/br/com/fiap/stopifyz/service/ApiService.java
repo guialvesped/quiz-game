@@ -11,6 +11,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -72,5 +73,17 @@ public class ApiService {
         var emitter = new SseEmitter(0L);
         emitters.computeIfAbsent(code, k -> new CopyOnWriteArrayList<>()).add(emitter);
         return emitter;
+    }
+
+    public void leaveRoom(String code, UUID playerId) {
+        var room = getRoomByCode(code);
+        var player = room.getPlayers().stream()
+                .filter(p -> p.getId().equals(playerId))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Player not found"));
+
+        room.removePlayer(player);
+        sendEventToRoom(code, "player.left", player);
+
     }
 }

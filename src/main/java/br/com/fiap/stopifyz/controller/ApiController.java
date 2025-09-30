@@ -17,6 +17,7 @@ public class ApiController {
     private final ApiService apiService;
 
     public record RoomRequest(String playerName) {}
+    public record LeaveRoomRequest(UUID playerId) {}
     public record RoomResponse(String code, Set<Player> players, UUID playerId) {}
 
     @PostMapping("room")
@@ -37,6 +38,11 @@ public class ApiController {
     @GetMapping("/stream/room/{code}")
     public SseEmitter streamRoom(@PathVariable String code) {
         return apiService.streamRoom(code);
+    }
+
+    @PostMapping("/room/{code}/leave")
+    public void leaveRoom(@PathVariable String code, @RequestBody LeaveRoomRequest request){
+        apiService.leaveRoom(code, request.playerId());
     }
 
 }
