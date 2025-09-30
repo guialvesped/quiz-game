@@ -5,6 +5,7 @@ import br.com.fiap.stopifyz.model.Room;
 import br.com.fiap.stopifyz.service.ApiService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.Set;
 import java.util.UUID;
@@ -31,6 +32,11 @@ public class ApiController {
     @PostMapping("/room/{code}/join")
     public RoomResponse joinRoom(@PathVariable String code, @RequestBody RoomRequest request){
         return apiService.joinRoom(code, request.playerName());
+    }
+
+    @GetMapping("/stream/room/{code}")
+    public SseEmitter streamRoom(@PathVariable String code) {
+        return apiService.streamRoom(code);
     }
 
 }

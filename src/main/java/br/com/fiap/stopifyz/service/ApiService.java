@@ -6,13 +6,18 @@ import br.com.fiap.stopifyz.model.Room;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Service
 public class ApiService {
 
+    private Map<String, List<SseEmitter>> emitters = new ConcurrentHashMap<>(); //thread-safe
     private List<Room> rooms = new ArrayList<>();
 
     public ApiController.RoomResponse createRoom(String playerName) {
@@ -42,5 +47,11 @@ public class ApiService {
                 room.getPlayers(),
                 player.getId()
         );
+    }
+
+    public SseEmitter streamRoom(String code) {
+        var emitter = new SseEmitter(0L);
+        emitters.computeIfAbsent(code, k -> new CopyOnWriteArrayList<>()).add(emitter);
+        return emitter;
     }
 }
