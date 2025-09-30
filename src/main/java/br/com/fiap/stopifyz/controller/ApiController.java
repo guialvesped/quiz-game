@@ -28,4 +28,9 @@ public class ApiController {
         return apiService.getRoomByCode(code);
     }
 
+    @PostMapping("/room/{code}/join")
+    public RoomResponse joinRoom(@PathVariable String code, @RequestBody RoomRequest request){
+        return apiService.joinRoom(code, request.playerName());
+    }
+
 }

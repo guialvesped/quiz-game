@@ -32,4 +32,15 @@ public class ApiService {
                 .findFirst()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Room not found"));
     }
+
+    public ApiController.RoomResponse joinRoom(String code, String playerName) {
+        var room = getRoomByCode(code);
+        var player = new Player(playerName);
+        room.addPlayer(player);
+        return new ApiController.RoomResponse(
+                room.getCode(),
+                room.getPlayers(),
+                player.getId()
+        );
+    }
 }

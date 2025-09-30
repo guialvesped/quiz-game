@@ -14,10 +14,14 @@ public class Room {
 
     public Room(Player player) {
         code = generateRoomCode();
-        players.add(player);
+        addPlayer(player);
     }
 
     private String generateRoomCode() {
         return UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+    }
+
+    public void addPlayer(Player player) {
+        players.add(player);
     }
 }
