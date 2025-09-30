@@ -1,5 +1,6 @@
 package br.com.fiap.stopifyz.service;
 
+import br.com.fiap.stopifyz.controller.ApiController;
 import br.com.fiap.stopifyz.model.Player;
 import br.com.fiap.stopifyz.model.Room;
 import org.springframework.http.HttpStatus;
@@ -14,11 +15,15 @@ public class ApiService {
 
     private List<Room> rooms = new ArrayList<>();
 
-    public Room createRoom(String playerName) {
+    public ApiController.RoomResponse createRoom(String playerName) {
         var player = new Player(playerName);
         var room = new Room(player);
         rooms.add(room);
-        return room;
+        return new ApiController.RoomResponse(
+                room.getCode(),
+                room.getPlayers(),
+                player.getId()
+        );
     }
 
     public Room getRoomByCode(String code) {

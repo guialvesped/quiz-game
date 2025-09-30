@@ -1,9 +1,13 @@
 package br.com.fiap.stopifyz.controller;
 
+import br.com.fiap.stopifyz.model.Player;
 import br.com.fiap.stopifyz.model.Room;
 import br.com.fiap.stopifyz.service.ApiService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Set;
+import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -12,9 +16,10 @@ public class ApiController {
     private final ApiService apiService;
 
     public record RoomRequest(String playerName) {}
+    public record RoomResponse(String code, Set<Player> players, UUID playerId) {}
 
     @PostMapping("room")
-    public Room createRoom(@RequestBody RoomRequest request) {
+    public RoomResponse createRoom(@RequestBody RoomRequest request) {
         return apiService.createRoom(request.playerName());
     }
 
