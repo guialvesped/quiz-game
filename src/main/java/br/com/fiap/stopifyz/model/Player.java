@@ -9,8 +9,10 @@ public class Player {
 
     private UUID id = UUID.randomUUID();
     private String name;
+    private int Score;
+    private Boolean active;
 
-    public Player(String playerName) {
-        this.name = playerName;
+    public Player(String name) {
+        this.name = name;
     }
 }
