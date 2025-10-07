@@ -43,7 +43,7 @@ public class QuizService {
     public void exitQuiz(UUID playerId) {
         Quiz quiz = quizRepository.getQuiz();
         Player player = quiz.getPlayers().stream().filter(
-                p -> p.getId() == playerId
+                p -> p.getId().equals(playerId)
         ).findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Player not found"));
         player.setActive(false);
         sendEventToQuiz("player.exited", player);

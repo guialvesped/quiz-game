@@ -25,7 +25,7 @@ public class QuizController {
         return quizService.startQuiz(request.playerName);
     }
 
-    @GetMapping
+    @GetMapping("/stream/admin")
     public SseEmitter streamAdmin() {
         return quizService.streamQuiz();
     }
